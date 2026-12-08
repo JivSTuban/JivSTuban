@@ -1,5 +1,6 @@
 // Certifications as a wall of hexagon badges (the Credly look): the issuer's colour on the rim, the subject's logo
-// in the middle, the issuer on a ribbon, the course name under it. The list is the CV's (Tuban_CV.pdf).
+// in the middle, the issuer on a ribbon, the course name under it. The list is the CV's (Tuban_CV.pdf) plus the
+// badges earned since (Credly, Claude Academy, Hugging Face), each public under Jiv's name.
 // Logos come from assets/tech (see SOURCES.md); PHP has no tile there, so it is drawn here.
 // Badges pop in on load and a shine crosses each one in turn; at rest every badge is in place.
 import { readFileSync } from 'node:fs';
@@ -14,6 +15,9 @@ const ROW = 214;
 const ISSUER = {
   anthropic: [{ light: '#D97757', dark: '#D97757' }, 'ANTHROPIC'],
   aws: [{ light: '#FF9900', dark: '#FF9900' }, 'AWS ACADEMY'],
+  awstc: [{ light: '#FF9900', dark: '#FF9900' }, 'AWS'],
+  ibm: [{ light: '#0F62FE', dark: '#0F62FE' }, 'IBM SKILLSBUILD'],
+  huggingface: [{ light: '#FF9D00', dark: '#FF9D00' }, 'HUGGING FACE'],
   udemy: [{ light: '#A435F0', dark: '#A435F0' }, 'UDEMY'],
   accenture: [{ light: '#A100FF', dark: '#A100FF' }, 'ACCENTURE'],
   freecodecamp: [{ light: '#0A0A23', dark: '#3B3B4F' }, 'FREECODECAMP'],
@@ -27,8 +31,14 @@ export const CERTS = [
   { issuer: 'anthropic', logo: 'mcp', title: ['MCP', 'Advanced Topics'] },
   { issuer: 'anthropic', logo: 'claude', title: ['Agent Skills'] },
   { issuer: 'anthropic', logo: 'claude', title: ['Subagents'] },
+  { issuer: 'anthropic', logo: 'claude', title: ['Claude 101'] },
+  { issuer: 'awstc', logo: 'AWS', title: ['AI-Driven Dev', 'Lifecycle'] },
+  { issuer: 'awstc', logo: 'AWS', title: ['Cloud', 'Essentials'] },
+  { issuer: 'awstc', logo: 'AWS', title: ['Compute'] },
   { issuer: 'aws', logo: 'AWS', title: ['Cloud', 'Architecting'] },
   { issuer: 'aws', logo: 'AWS', title: ['Cloud', 'Foundations'] },
+  { issuer: 'ibm', logo: 'ibm', title: ['AI', 'Fundamentals'] },
+  { issuer: 'huggingface', logo: 'huggingface', title: ['AI Agents', 'Course'] },
   { issuer: 'udemy', logo: 'Django', title: ['Python & Django', 'Full Stack'] },
   { issuer: 'udemy', logo: 'DotNet', title: ['Web API', 'in .NET 8'] },
   { issuer: 'udemy', logo: 'php', title: ['PHP', 'Full Stack'] },
@@ -52,6 +62,8 @@ const hex = (cx, cy, r) =>
 function logoSvg(dir, name, theme) {
   if (name === 'claude') return tileSvg(dir, ['claude', 'g'], theme);
   if (name === 'mcp') return glyph(dir, 'mcp', theme === 'dark' ? '#FFFFFF' : '#111111', TILE[theme]);
+  if (name === 'ibm') return glyph(dir, 'ibm', '#FFFFFF', '#0F62FE');
+  if (name === 'huggingface') return glyph(dir, 'huggingface', '#1F2937', '#FFD21E');
   if (name === 'accenture') return glyph(dir, 'accenture', '#A100FF', TILE[theme]);
   if (name === 'freecodecamp') return glyph(dir, 'freecodecamp', '#FFFFFF', '#0A0A23');
   if (name === 'codechum') return tile(TILE[theme], `<image href="data:image/png;base64,${readFileSync(`${dir}/codechum.png`).toString('base64')}" x="28" y="28" width="200" height="200"/>`);
