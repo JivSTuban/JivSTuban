@@ -1,6 +1,6 @@
 // Certifications as a wall of hexagon badges (the Credly look): the issuer's colour on the rim, the subject's logo
 // in the middle, the issuer on a ribbon, the course name under it. The list is the CV's (Tuban_CV.pdf) plus the
-// badges earned since (Credly, Claude Academy, Hugging Face), each public under Jiv's name.
+// badges earned since (Credly, Claude Academy, Hugging Face), each public under Jiv's name (credly.com/users/jiv-tuban).
 // Logos come from assets/tech (see SOURCES.md); PHP has no tile there, so it is drawn here.
 // Badges pop in on load and a shine crosses each one in turn; at rest every badge is in place.
 import { readFileSync } from 'node:fs';
@@ -18,6 +18,8 @@ const ISSUER = {
   awstc: [{ light: '#FF9900', dark: '#FF9900' }, 'AWS'],
   ibm: [{ light: '#0F62FE', dark: '#0F62FE' }, 'IBM SKILLSBUILD'],
   huggingface: [{ light: '#FF9D00', dark: '#FF9D00' }, 'HUGGING FACE'],
+  lf: [{ light: '#003778', dark: '#2E6FB8' }, 'LINUX FOUNDATION'],
+  apisec: [{ light: '#111111', dark: '#3B3B4F' }, 'APISEC U'],
   udemy: [{ light: '#A435F0', dark: '#A435F0' }, 'UDEMY'],
   accenture: [{ light: '#A100FF', dark: '#A100FF' }, 'ACCENTURE'],
   freecodecamp: [{ light: '#0A0A23', dark: '#3B3B4F' }, 'FREECODECAMP'],
@@ -25,6 +27,10 @@ const ISSUER = {
 };
 
 export const CERTS = [
+  { issuer: 'lf', logo: 'linuxfoundation', title: ['LFD121 Developing', 'Secure Software'] },
+  { issuer: 'lf', logo: 'linuxfoundation', title: ['LFEL1012 Secure', 'AI/ML-Driven Dev'] },
+  { issuer: 'apisec', logo: 'owasp', title: ['OWASP API', 'Security Top 10'] },
+  { issuer: 'apisec', logo: 'api', title: ['API Security', 'Fundamentals'] },
   { issuer: 'anthropic', logo: 'claude', title: ['Claude Code', 'in Action'] },
   { issuer: 'anthropic', logo: 'claude', title: ['Building with', 'the Claude API'] },
   { issuer: 'anthropic', logo: 'mcp', title: ['MCP', 'Introduction'] },
@@ -63,6 +69,9 @@ function logoSvg(dir, name, theme) {
   if (name === 'claude') return tileSvg(dir, ['claude', 'g'], theme);
   if (name === 'mcp') return glyph(dir, 'mcp', theme === 'dark' ? '#FFFFFF' : '#111111', TILE[theme]);
   if (name === 'ibm') return glyph(dir, 'ibm', '#FFFFFF', '#0F62FE');
+  if (name === 'linuxfoundation') return glyph(dir, 'linuxfoundation', '#FFFFFF', '#003778');
+  if (name === 'owasp') return glyph(dir, 'owasp', theme === 'dark' ? '#FFFFFF' : '#111111', TILE[theme]);
+  if (name === 'api') return tile('#111111', `<text x="128" y="160" font-family="Verdana, sans-serif" font-size="96" font-weight="700" text-anchor="middle" fill="#fff">API</text>`);
   if (name === 'huggingface') return glyph(dir, 'huggingface', '#1F2937', '#FFD21E');
   if (name === 'accenture') return glyph(dir, 'accenture', '#A100FF', TILE[theme]);
   if (name === 'freecodecamp') return glyph(dir, 'freecodecamp', '#FFFFFF', '#0A0A23');
