@@ -1,6 +1,6 @@
 // Certifications as a wall of hexagon badges (the Credly look): the issuer's colour on the rim, the subject's logo
 // in the middle, the issuer on a ribbon, the course name under it. The list is the CV's (Tuban_CV.pdf) plus the
-// badges earned since (Credly, Claude Academy, Hugging Face), each public under Jiv's name (credly.com/users/jiv-tuban).
+// badges earned since (Credly, Claude Academy, Hugging Face, HubSpot Academy, Google Skillshop), each public under Jiv's name (credly.com/users/jiv-tuban).
 // Logos come from assets/tech (see SOURCES.md); PHP has no tile there, so it is drawn here.
 // Badges pop in on load and a shine crosses each one in turn; at rest every badge is in place.
 import { readFileSync } from 'node:fs';
@@ -24,9 +24,14 @@ const ISSUER = {
   accenture: [{ light: '#A100FF', dark: '#A100FF' }, 'ACCENTURE'],
   freecodecamp: [{ light: '#0A0A23', dark: '#3B3B4F' }, 'FREECODECAMP'],
   codechum: [{ light: '#1E9BE9', dark: '#1E9BE9' }, 'CODECHUM'],
+  google: [{ light: '#4285F4', dark: '#4285F4' }, 'GOOGLE SKILLSHOP'],
+  hubspot: [{ light: '#FF7A59', dark: '#FF7A59' }, 'HUBSPOT ACADEMY'],
 };
 
 export const CERTS = [
+  { issuer: 'google', logo: 'googleads', title: ['Google Ads', 'Measurement'] },
+  { issuer: 'hubspot', logo: 'hubspot', title: ['Digital', 'Marketing'] },
+  { issuer: 'hubspot', logo: 'hubspot', title: ['Social Media', 'Marketing'] },
   { issuer: 'lf', logo: 'linuxfoundation', title: ['LFD121 Developing', 'Secure Software'] },
   { issuer: 'lf', logo: 'linuxfoundation', title: ['LFEL1012 Secure', 'AI/ML-Driven Dev'] },
   { issuer: 'apisec', logo: 'owasp', title: ['OWASP API', 'Security Top 10'] },
@@ -71,7 +76,9 @@ function logoSvg(dir, name, theme) {
   if (name === 'ibm') return glyph(dir, 'ibm', '#FFFFFF', '#0F62FE');
   if (name === 'linuxfoundation') return glyph(dir, 'linuxfoundation', '#FFFFFF', '#003778');
   if (name === 'owasp') return glyph(dir, 'owasp', theme === 'dark' ? '#FFFFFF' : '#111111', TILE[theme]);
-  if (name === 'api') return tile('#111111', `<text x="128" y="160" font-family="Verdana, sans-serif" font-size="96" font-weight="700" text-anchor="middle" fill="#fff">API</text>`);
+  if (name === 'api') return tile(theme === 'dark' ? '#3B3B4F' : '#111111', `<text x="128" y="160" font-family="Verdana, sans-serif" font-size="96" font-weight="700" text-anchor="middle" fill="#fff">API</text>`);
+  if (name === 'hubspot') return glyph(dir, 'hubspot', '#FFFFFF', '#FF7A59');
+  if (name === 'googleads') return glyph(dir, 'googleads', '#4285F4', TILE[theme]);
   if (name === 'huggingface') return glyph(dir, 'huggingface', '#1F2937', '#FFD21E');
   if (name === 'accenture') return glyph(dir, 'accenture', '#A100FF', TILE[theme]);
   if (name === 'freecodecamp') return glyph(dir, 'freecodecamp', '#FFFFFF', '#0A0A23');
