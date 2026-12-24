@@ -25,11 +25,13 @@ const ISSUER = {
   freecodecamp: [{ light: '#0A0A23', dark: '#3B3B4F' }, 'FREECODECAMP'],
   codechum: [{ light: '#1E9BE9', dark: '#1E9BE9' }, 'CODECHUM'],
   stape: [{ light: '#FF6D34', dark: '#FF6D34' }, 'STAPE ACADEMY'],
+  oracle: [{ light: '#C74634', dark: '#C74634' }, 'ORACLE'],
   google: [{ light: '#4285F4', dark: '#4285F4' }, 'GOOGLE SKILLSHOP'],
   hubspot: [{ light: '#FF7A59', dark: '#FF7A59' }, 'HUBSPOT ACADEMY'],
 };
 
 export const CERTS = [
+  { issuer: 'oracle', logo: 'oracle', title: ['OCI Foundations', 'Associate'] },
   { issuer: 'google', logo: 'googleads', title: ['Google Ads', 'Measurement'] },
   { issuer: 'hubspot', logo: 'hubspot', title: ['Digital', 'Marketing'] },
   { issuer: 'hubspot', logo: 'hubspot', title: ['Social Media', 'Marketing'] },
@@ -48,6 +50,7 @@ export const CERTS = [
   { issuer: 'awstc', logo: 'AWS', title: ['AI-Driven Dev', 'Lifecycle'] },
   { issuer: 'awstc', logo: 'AWS', title: ['Cloud', 'Essentials'] },
   { issuer: 'awstc', logo: 'AWS', title: ['Compute'] },
+  { issuer: 'awstc', logo: 'AWS', title: ['Serverless'] },
   { issuer: 'aws', logo: 'AWS', title: ['Cloud', 'Architecting'] },
   { issuer: 'aws', logo: 'AWS', title: ['Cloud', 'Foundations'] },
   { issuer: 'ibm', logo: 'ibm', title: ['AI', 'Fundamentals'] },
@@ -80,6 +83,7 @@ function logoSvg(dir, name, theme) {
   if (name === 'owasp') return glyph(dir, 'owasp', theme === 'dark' ? '#FFFFFF' : '#111111', TILE[theme]);
   if (name === 'api') return tile(theme === 'dark' ? '#3B3B4F' : '#111111', `<text x="128" y="160" font-family="Verdana, sans-serif" font-size="96" font-weight="700" text-anchor="middle" fill="#fff">API</text>`);
   if (name === 'stape') return tile('#FF6D34', `<text x="128" y="166" font-family="Verdana, sans-serif" font-size="120" font-weight="700" text-anchor="middle" fill="#fff">S</text>`);
+  if (name === 'oracle') return tile('#C74634', `<rect x="48" y="88" width="160" height="80" rx="40" fill="none" stroke="#fff" stroke-width="26"/>`);
   if (name === 'hubspot') return glyph(dir, 'hubspot', '#FFFFFF', '#FF7A59');
   if (name === 'googleads') return glyph(dir, 'googleads', '#4285F4', TILE[theme]);
   if (name === 'huggingface') return glyph(dir, 'huggingface', '#1F2937', '#FFD21E');
