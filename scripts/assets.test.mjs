@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { renderStack } from './stack.mjs';
-import { renderCerts, CERTS } from './certs.mjs';
+import { renderCerts, CERTS, SECTORS, sectorOf } from './certs.mjs';
 import { renderChip } from './motion.mjs';
 import { renderCard } from './card.mjs';
 import { renderTyping, renderFetch } from './terminal.mjs';
@@ -39,6 +39,11 @@ for (const theme of ['light', 'dark']) {
     const svg = renderCerts({ theme, dir });
     assert.equal((svg.match(/<image /g) ?? []).length, CERTS.length);
     assertSafe(svg);
+  });
+  test(`certs ${theme}: every badge sits under a sector heading`, () => {
+    for (const c of CERTS) assert.ok(SECTORS[sectorOf(c)], c.title.join(' '));
+    const svg = renderCerts({ theme, dir });
+    for (const [name] of Object.values(SECTORS)) assert.ok(svg.includes(`>${name.replace('&', '&amp;')}<`), name);
   });
   for (const entry of WORK) {
     test(`entry card ${entry.slug} ${theme}: no images, every figure shown`, () => {

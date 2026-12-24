@@ -12,6 +12,7 @@ const GAP = 20;
 const COLS = 5;
 const COL = W / COLS;
 const ROW = 214;
+const HEAD = 34;
 const ISSUER = {
   anthropic: [{ light: '#D97757', dark: '#D97757' }, 'ANTHROPIC'],
   aws: [{ light: '#FF9900', dark: '#FF9900' }, 'AWS ACADEMY'],
@@ -47,7 +48,7 @@ export const CERTS = [
   { issuer: 'anthropic', logo: 'claude', title: ['Agent Skills'] },
   { issuer: 'anthropic', logo: 'claude', title: ['Subagents'] },
   { issuer: 'anthropic', logo: 'claude', title: ['Claude 101'] },
-  { issuer: 'awstc', logo: 'AWS', title: ['AI-Driven Dev', 'Lifecycle'] },
+  { issuer: 'awstc', logo: 'AWS', sector: 'ai', title: ['AI-Driven Dev', 'Lifecycle'] },
   { issuer: 'awstc', logo: 'AWS', title: ['Cloud', 'Essentials'] },
   { issuer: 'awstc', logo: 'AWS', title: ['Compute'] },
   { issuer: 'awstc', logo: 'AWS', title: ['Serverless'] },
@@ -63,6 +64,16 @@ export const CERTS = [
   { issuer: 'freecodecamp', logo: 'freecodecamp', title: ['Foundational C#', 'with Microsoft'] },
   { issuer: 'codechum', logo: 'codechum', title: ['Java OOP'] },
 ];
+
+// The wall is split by sector, in this order. A badge takes its issuer's sector unless it names its own.
+export const SECTORS = {
+  ai: ['AI & AGENTS', ['anthropic', 'ibm', 'huggingface']],
+  cloud: ['CLOUD', ['oracle', 'aws', 'awstc']],
+  marketing: ['MARKETING & ANALYTICS', ['google', 'hubspot', 'stape']],
+  security: ['SECURITY', ['lf', 'apisec']],
+  software: ['SOFTWARE DEVELOPMENT', ['udemy', 'accenture', 'freecodecamp', 'codechum']],
+};
+export const sectorOf = (c) => c.sector ?? Object.keys(SECTORS).find((k) => SECTORS[k][1].includes(c.issuer));
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const TILE = { dark: '#242938', light: '#F4F2ED' };
@@ -98,13 +109,20 @@ function logoSvg(dir, name, theme) {
 export function renderCerts({ theme, dir, certs = CERTS }) {
   const t = THEMES[theme];
   const top = 46;
-  const rows = Math.ceil(certs.length / COLS);
-  const H = top + rows * ROW + 6;
   let body = '';
   let defs = '';
-  certs.forEach((c, i) => {
-    const x = (i % COLS) * COL;
-    const y = top + Math.floor(i / COLS) * ROW;
+  let heads = '';
+  let next = top;
+  const placed = Object.entries(SECTORS).flatMap(([key, [name]]) => {
+    const group = certs.filter((c) => sectorOf(c) === key);
+    if (!group.length) return [];
+    heads += `<text x="24" y="${next + 18}" font-family='${MONO}' font-size="13" font-weight="700" letter-spacing="1.5" fill="${t.ink}">${esc(name)}</text><line x1="24" y1="${next + 28}" x2="${W - 24}" y2="${next + 28}" stroke="${t.ink}" stroke-opacity=".25"/>`;
+    const start = next + HEAD;
+    next = start + Math.ceil(group.length / COLS) * ROW;
+    return group.map((c, k) => ({ c, x: (k % COLS) * COL, y: start + Math.floor(k / COLS) * ROW }));
+  });
+  const H = next + 6;
+  placed.forEach(({ c, x, y }, i) => {
     const [colors, issuer] = ISSUER[c.issuer];
     const color = colors[theme];
     const cx = x + COL / 2;
@@ -122,7 +140,7 @@ export function renderCerts({ theme, dir, certs = CERTS }) {
     body += `<g class="b" style="animation-delay:${i * 70}ms">${b}</g>`;
   });
 
-  const label = `Certifications: ${certs.map((c) => `${c.title.join(' ')} (${ISSUER[c.issuer][1].toLowerCase()})`).join(', ')}.`;
+  const label = `Certifications: ${placed.map(({ c }) => `${c.title.join(' ')} (${ISSUER[c.issuer][1].toLowerCase()})`).join(', ')}.`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H + GAP}" viewBox="0 0 ${W} ${H + GAP}" role="img" aria-label="${esc(label)}">
 <defs>${defs}</defs>
 <style>
@@ -137,6 +155,7 @@ export function renderCerts({ theme, dir, certs = CERTS }) {
 <rect width="${W}" height="${H}" fill="${t.paper}"/>
 <text x="24" y="30" font-family='${MONO}' font-size="13" letter-spacing="1.5" fill="${t.muted}">CERTIFICATIONS</text>
 <line x1="0" y1="${top - 4}" x2="${W}" y2="${top - 4}" stroke="${t.ink}" stroke-width="1.5"/>
+${heads}
 ${body}
 <rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" fill="none" stroke="${t.ink}" stroke-width="1.5"/>
 </svg>
