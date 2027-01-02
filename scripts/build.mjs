@@ -73,7 +73,7 @@ const lines = [
 const clock = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'Asia/Manila' }); // build day in Cebu
 const rows = [
   ['OS', 'Cebu, Philippines (UTC+8)'],
-  ['Host', 'Traciety, AI Engineer'],
+  ['Role', 'AI Engineer (ex-Traciety, 2026)'],
   ['Kernel', 'BS IT, CIT-U, class of 2026'],
   ['Uptime', uptime(user.createdAt, today)],
   ['Packages', `${user.repositories.totalCount} public repos`],

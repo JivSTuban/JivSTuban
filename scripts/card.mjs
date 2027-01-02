@@ -3,7 +3,7 @@
 
 export const PROFILE = {
   name: 'Jiv Tuban',
-  role: 'AI Engineer, Traciety',
+  role: 'AI Engineer',
 };
 
 // Two themes because GitHub serves light and dark profiles; the README switches with <picture>.
